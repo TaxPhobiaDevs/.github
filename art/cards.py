@@ -16,17 +16,15 @@ def shade(x, y, w, h, r=20): return rect(x + 6, y + 26, w - 12, h, '#000', r, 'o
 def title(x, icon, name, l1, l2, ink, soft): return f'<g transform="translate({x} 82)">{icon}</g>' + DISP.path(name, x - 4, 362, 156 if len(name) < 8 else 138, ink) + BODY.path(l1, x, 446, 42, soft) + BODY.path(l2, x, 498, 42, soft)
 
 def ritmo():
-    rnd = random.Random(3)
     icon = re.sub(r' id="(Icon|Vector|Group)[^"]*"', '', read('ritmo-icon.svg')).replace('width="512" height="512"', 'width="132" height="132"', 1)
-    logo = ''.join(re.findall(r'<path id="Vector_[234]" d="[^"]+"', read('ritmo-icon.svg'))).replace('"<path', '"/><path') + '/>'
-    bars = ''
-    for i in range(24):
-        h = round(70 + 95 * (.5 + .5 * math.sin(i * .75)) * (.6 + .4 * math.sin(i * .31 + 1)) + rnd.random() * 40)
-        bars += f'<rect class="e" style="animation-duration:{rnd.uniform(1.1, 2.2):.2f}s;animation-delay:-{rnd.uniform(0, 3):.2f}s" x="{-2 + i * 27}" y="{746 - h}" width="15" height="{h + 40}" rx="7.5"/>'
+    x, y, r = 330, 790, 238   # the record at the bottom, with the album cover as its label
+    record = f'<circle cx="{x}" cy="{y}" r="{r}" fill="#131214"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="none" stroke="#fff" stroke-opacity="{.17 if q in (142, 190) else .07}" stroke-width="2"/>' for q in range(118, 232, 8))
+    record += f'<path fill="#fff" opacity=".1" d="M{x} {y}L{x - 178} {y - 158}A{r} {r} 0 0 1 {x - 112} {y - 210}z"/><path fill="#fff" opacity=".1" d="M{x} {y}L{x + 118} {y - 206}A{r} {r} 0 0 1 {x + 176} {y - 160}z"/>'
+    record += f'<clipPath id="l"><circle cx="{x}" cy="{y}" r="98"/></clipPath><g class="sp"><image clip-path="url(#l)" x="{x - 98}" y="{y - 98}" width="196" height="196" href="{shot("ritmo.png", (1690, 135, 2110, 555), (392, 392), 86)}"/></g><circle cx="{x}" cy="{y}" r="98" fill="none" stroke="#131214" stroke-width="4"/><circle cx="{x}" cy="{y}" r="11" fill="{CREAM}"/>'
     w, h = 1000, 625
-    card('ritmo', 'Ritmo: your music, with lyrics that follow every word', '.e{transform-origin:0 760px;animation:e 1.6s ease-in-out infinite alternate}@keyframes e{from{transform:scaleY(.35)}}.fl{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}',
-        rect(0, 0, 1600, 760, '#d93a56') + f'<g fill="#c42d49" transform="translate(150 -330) scale(.72)">{logo}</g><g fill="#23101a">{bars}</g>'
-        + title(72, icon, 'Ritmo', 'Your music, with lyrics', 'that follow every word', CREAM, CREAM)
+    card('ritmo', 'Ritmo: your music, with lyrics that follow every word', '.sp{transform-origin:330px 790px;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.fl{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}',
+        rect(0, 0, 1600, 760, CREAM) + record
+        + title(72, icon, 'Ritmo', 'Your music, with lyrics', 'that follow every word', JET, '#3a352c')
         + shade(640, 84, w, h) + window('w', 640, 84, w, h, shot('ritmo.png', (0, 0, 2160, 1350), (1400, 875), 86))
         + f'<g transform="translate(1212 96) rotate(5)"><g class="fl">{shade(0, 0, 330, 587, 24)}{window("v", 0, 0, 330, 587, shot("ritmo-replay.jpg", (0, 0, 1080, 1920), (660, 1174), 86), 24)}</g></g>')
 
