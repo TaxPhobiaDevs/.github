@@ -1,10 +1,17 @@
-# Artwork
+# Profile artwork
 
-`build.py` draws every image in `profile/img`. The logos and screenshots it uses are in `src`.
+These scripts draw every image in `profile/img`. The output is plain SVG with CSS animations.
 
+```sh
+pip install pillow fonttools brotli
+python art/build.py
 ```
-pip install pillow fonttools potracer numpy
-python build.py
-```
 
-The images are animated SVGs and stay still for people who ask for reduced motion.
+| To change | Edit |
+| --- | --- |
+| App cards and buttons | `cards.py` |
+| Header with the crown | `banner.py` |
+| Closing scene with Sharkle | `sea.py` |
+| A screenshot | replace the PNG or JPG in `src`, same size |
+
+Fonts: Anybody and DM Sans, SIL Open Font License. Chess pieces: cburnett set by Colin M.L. Burnett, GPL-2.0-or-later.
