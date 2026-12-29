@@ -12,21 +12,21 @@
 
 <br>
 
-<a href="https://github.com/TaxPhobiaDevs/Ritmo"><img src="img/ritmo.svg" alt="Ritmo: your music, with lyrics that follow every word" width="100%"></a>
-
-**Ritmo** is a music player for Windows, Linux and Android. It plays YouTube Music and your local files, and Rooms let you listen together with friends. Unofficial fork of [ByTune](https://github.com/rishiteja21/ByTune).
-
-<a href="https://github.com/TaxPhobiaDevs/Ritmo/releases/latest"><img src="img/download.svg" alt="Download Ritmo" height="44"></a>
-<a href="https://github.com/TaxPhobiaDevs/Ritmo"><img src="img/source.svg" alt="View the Ritmo code" height="44"></a>
-
-<br>
-
 <a href="https://github.com/TaxPhobiaDevs/Legio"><img src="img/legio.svg" alt="Legio: all your games, each with its own settings" width="100%"></a>
 
 **Legio** is a game launcher for Windows and Linux. Import your Steam library or add games by hand, give each game its own Steam account, and keep track of your playtime.
 
 <a href="https://github.com/TaxPhobiaDevs/Legio/releases/latest"><img src="img/download.svg" alt="Download Legio" height="44"></a>
 <a href="https://github.com/TaxPhobiaDevs/Legio"><img src="img/source.svg" alt="View the Legio code" height="44"></a>
+
+<br>
+
+<a href="https://github.com/TaxPhobiaDevs/Ritmo"><img src="img/ritmo.svg" alt="Ritmo: your music, with lyrics that follow every word" width="100%"></a>
+
+**Ritmo** is a music player for Windows, Linux and Android. It plays YouTube Music and your local files, and Rooms let you listen together with friends. Unofficial fork of [ByTune](https://github.com/rishiteja21/ByTune).
+
+<a href="https://github.com/TaxPhobiaDevs/Ritmo/releases/latest"><img src="img/download.svg" alt="Download Ritmo" height="44"></a>
+<a href="https://github.com/TaxPhobiaDevs/Ritmo"><img src="img/source.svg" alt="View the Ritmo code" height="44"></a>
 
 <br>
 
