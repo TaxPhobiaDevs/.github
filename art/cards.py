@@ -18,15 +18,14 @@ def title(x, icon, name, l1, l2, ink, soft): return f'<g transform="translate({x
 def ritmo():
     rnd = random.Random(3)
     icon = re.sub(r' id="(Icon|Vector|Group)[^"]*"', '', read('ritmo-icon.svg')).replace('width="512" height="512"', 'width="132" height="132"', 1)
+    logo = ''.join(re.findall(r'<path id="Vector_[234]" d="[^"]+"', read('ritmo-icon.svg'))).replace('"<path', '"/><path') + '/>'
     bars = ''
     for i in range(24):
         h = round(70 + 95 * (.5 + .5 * math.sin(i * .75)) * (.6 + .4 * math.sin(i * .31 + 1)) + rnd.random() * 40)
         bars += f'<rect class="e" style="animation-duration:{rnd.uniform(1.1, 2.2):.2f}s;animation-delay:-{rnd.uniform(0, 3):.2f}s" x="{-2 + i * 27}" y="{746 - h}" width="15" height="{h + 40}" rx="7.5"/>'
     w, h = 1000, 625
     card('ritmo', 'Ritmo: your music, with lyrics that follow every word', '.e{transform-origin:0 760px;animation:e 1.6s ease-in-out infinite alternate}@keyframes e{from{transform:scaleY(.35)}}.fl{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}',
-        '<linearGradient id="b" x2="1" y2="1"><stop stop-color="#241046"/><stop offset=".5" stop-color="#6b2a86"/><stop offset="1" stop-color="#d23c74"/></linearGradient>' + rect(0, 0, 1600, 760, 'url(#b)')
-        + ''.join(f'<circle cx="1330" cy="330" r="{q}" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="3"/>' for q in range(330, 1300, 46))
-        + f'<linearGradient id="e" gradientUnits="userSpaceOnUse" y1="560" x2="0" y2="760"><stop stop-color="#ff7aa8"/><stop offset="1" stop-color="#8f45ff"/></linearGradient><g fill="url(#e)">{bars}</g>'
+        rect(0, 0, 1600, 760, '#d93a56') + f'<g fill="#c42d49" transform="translate(150 -330) scale(.72)">{logo}</g><g fill="#23101a">{bars}</g>'
         + title(72, icon, 'Ritmo', 'Your music, with lyrics', 'that follow every word', CREAM, CREAM)
         + shade(640, 84, w, h) + window('w', 640, 84, w, h, shot('ritmo.png', (0, 0, 2160, 1350), (1400, 875), 86))
         + f'<g transform="translate(1212 96) rotate(5)"><g class="fl">{shade(0, 0, 330, 587, 24)}{window("v", 0, 0, 330, 587, shot("ritmo-replay.jpg", (0, 0, 1080, 1920), (660, 1174), 86), 24)}</g></g>')
@@ -120,9 +119,7 @@ def requiem():
     body += key(X, 100, 'Alt') + BOLD.path('+', X + 119, ky + 47, 31, '#a7a1b0', '', .5) + key(X + 138, 112, 'F10')
     body += f'<g class="ok">{rect(X + 292, ky, 252, 72, "#fff", 15)}<path d="M{X + 316} {ky + 37}l11 11 21-23" fill="none" stroke="{JET}" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>{BOLD.path("Clip saved", X + 366, ky + 47, 31, JET)}</g>'
     mark = ''.join(re.findall(r'<path id="hold"[^>]*/>|<circle[^>]*/>', read('requiem-icon.svg')))
-    rings = ''.join(f'<circle class="ri" style="animation-delay:-{i * 1.6}s" cx="148" cy="158" r="60"/>' for i in range(5))
     card('requiem', 'Requiem: save the last minutes of your game. Coming soon.', f'''{SWIM}
-.ri{{fill:none;stroke:#ff3b30;stroke-width:3;transform-origin:148px 158px;animation:ri 8s linear infinite}}@keyframes ri{{0%{{transform:scale(1);opacity:.75}}100%{{transform:scale(11);opacity:0}}}}
 .fa{{animation:fa 36s linear infinite}}@keyframes fa{{to{{translate:-{GW}px 0}}}}
 .la{{animation:la 2.4s steps(28) infinite}}@keyframes la{{to{{translate:-28px 0}}}}
 .bo{{animation:bo 3.500s steps(22) infinite}}@keyframes bo{{to{{translate:-26px -48px}}}}
@@ -136,8 +133,8 @@ def requiem():
 .k{{animation:k {T}s linear infinite}}@keyframes k{{0%,50.5%,57%,100%{{translate:0 0}}52%,55%{{translate:0 8px}}}}
 .sv,.ok{{animation:sv {T}s linear infinite}}.ok{{animation-name:ok}}
 @keyframes sv{{0%,54%{{opacity:0}}57%,92%{{opacity:1}}96%,100%{{opacity:0}}}}@keyframes ok{{0%,58%{{opacity:0;translate:-24px 0}}61%,92%{{opacity:1;translate:0 0}}96%,100%{{opacity:0;translate:0 0}}}}''',
-        '<radialGradient id="b" cx=".1" cy=".2" r="1.1"><stop stop-color="#4a1220"/><stop offset=".5" stop-color="#1d1219"/><stop offset="1" stop-color="#121116"/></radialGradient>' + rect(0, 0, 1600, 760, 'url(#b)') + rings + body
-        + title(72, rect(0, 0, 132, 132, '#000', 30, 'stroke="#5a3a40" stroke-width="2"') + f'<g fill="#fff" transform="translate(27 27) scale(1.22)">{mark.replace("<circle ", "<circle fill=%s#ff3b30%s " % ((chr(34),) * 2))}</g>', 'Requiem', 'Save the last minutes', 'of your game', CREAM, CREAM)
+        rect(0, 0, 1600, 760, '#1b1b1e') + f'<g fill="#28282c" transform="translate(-150 -40) scale(17)">{mark}</g>' + body
+        + title(72, rect(0, 0, 132, 132, '#000', 30, 'stroke="#4a4a50" stroke-width="2"') + f'<g fill="#fff" transform="translate(27 27) scale(1.22)">{mark.replace("<circle ", "<circle fill=%s#ff3b30%s " % ((chr(34),) * 2))}</g>', 'Requiem', 'Save the last minutes', 'of your game', CREAM, CREAM)
         + rect(72, 556, 216, 58, '#ff3b30', 29) + BOLD.path('Coming soon', 180, 595, 29, '#fff', '', .5))
 
 def button(name, text, icon, main):
