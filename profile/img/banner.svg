@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-label="TaxPhobia"><style>
-.c{animation:drop .7s cubic-bezier(.5,0,.9,.5) .5s backwards,hop .45s ease-out 1.2s}
-.h{animation:dip .4s ease-out 1.18s;translate:0 0}
+.c{animation:drop .7s cubic-bezier(.5,0,.9,.5) .1s backwards,hop .45s ease-out .8s}
+.h{animation:dip .4s ease-out .78s;translate:0 0}
 .g{animation:tw 5s ease-in-out infinite}
 .s{fill:#fffbe0;opacity:0;animation:sp 6s steps(1) infinite}
 @keyframes drop{from{translate:0 -420px}}
