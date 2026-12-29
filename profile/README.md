@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://ds.taxphobia.top"><img src="img/discord.svg" alt="Join our Discord" height="44"></a>
-  <a href="https://www.taxphobia.top"><img src="img/website.svg" alt="Visit the site" height="44"></a>
+  <a href="https://www.taxphobia.top"><img src="img/website.svg" alt="TaxPhobia website" height="44"></a>
 </p>
 
 <br>
