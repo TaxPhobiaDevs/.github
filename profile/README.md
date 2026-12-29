@@ -1,4 +1,4 @@
-<a href="https://www.taxphobia.top"><img src="img/banner.png" alt="TaxPhobia" width="100%"></a>
+<a href="https://www.taxphobia.top"><img src="img/banner.svg" alt="TaxPhobia" width="100%"></a>
 
 <p align="center">
   We are a group of friends on Discord since 2021, brought together by a Minecraft survival server.<br>
@@ -39,4 +39,8 @@
 
 <br>
 
-**Coming next:** [Requiem](https://github.com/TaxPhobiaDevs/requiem) records and trims game clips on Windows, macOS and Linux. It is based on [HasteClip](https://github.com/HasteClip/hasteclip). There is no release yet, but you can build it from source.
+<a href="https://github.com/TaxPhobiaDevs/requiem"><img src="img/requiem.png" alt="Requiem: save the last minutes of your game. Coming soon." width="100%"></a>
+
+**Requiem** records and trims game clips on Windows, macOS and Linux. It is based on [HasteClip](https://github.com/HasteClip/hasteclip). There is no release yet, but you can build it from source.
+
+<a href="https://github.com/TaxPhobiaDevs/requiem"><img src="img/source.png" alt="View the Requiem code" height="40"></a>
